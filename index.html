@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicBridge | Smart Farmer Procurement Assistant</title>
+
+    <meta name="description"
+          content="CivicBridge helps farmers check procurement schedules, generate digital tokens, track queues and monitor procurement status.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-bridge"></i>
+        </div>
+
+        <div>
+            <h2>CivicBridge</h2>
+            <span>Farmer First</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <button class="nav-item active" data-page="dashboard">
+            <i class="fa-solid fa-house"></i>
+            <span data-en="Dashboard"
+                  data-ta="டாஷ்போர்டு"
+                  data-hi="डैशबोर्ड">Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-page="centres">
+            <i class="fa-solid fa-location-dot"></i>
+            <span data-en="Find Centre"
+                  data-ta="மையத்தைக் கண்டறியவும்"
+                  data-hi="केंद्र खोजें">Find Centre</span>
+        </button>
+
+        <button class="nav-item" data-page="token">
+            <i class="fa-solid fa-ticket"></i>
+            <span data-en="Digital Token"
+                  data-ta="டிஜிட்டல் டோக்கன்"
+                  data-hi="डिजिटल टोकन">Digital Token</span>
+        </button>
+
+        <button class="nav-item" data-page="tracking">
+            <i class="fa-solid fa-route"></i>
+            <span data-en="Track Procurement"
+                  data-ta="கொள்முதலை கண்காணிக்கவும்"
+                  data-hi="खरीद ट्रैक करें">Track Procurement</span>
+        </button>
+
+        <button class="nav-item" data-page="notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span data-en="Notifications"
+                  data-ta="அறிவிப்புகள்"
+                  data-hi="सूचनाएं">Notifications</span>
+
+            <span class="notification-count">3</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-page="admin">
+            <i class="fa-solid fa-chart-line"></i>
+            <span data-en="Centre Dashboard"
+                  data-ta="மைய டாஷ்போர்டு"
+                  data-hi="केंद्र डैशबोर्ड">Centre Dashboard</span>
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <button class="nav-item" id="voiceButton">
+            <i class="fa-solid fa-microphone"></i>
+            <span data-en="Voice Assistant"
+                  data-ta="குரல் உதவியாளர்"
+                  data-hi="वॉइस असिस्टेंट">Voice Assistant</span>
+        </button>
+
+        <div class="language-selector">
+            <i class="fa-solid fa-language"></i>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main-content">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <button class="mobile-menu" id="mobileMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="page-title">
+            <span class="eyebrow">SMART PROCUREMENT PLATFORM</span>
+            <h1 id="pageHeading">Farmer Dashboard</h1>
+        </div>
+
+        <div class="top-actions">
+
+            <button class="icon-button notification-button"
+                    onclick="showPage('notifications')">
+
+                <i class="fa-regular fa-bell"></i>
+                <span></span>
+
+            </button>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    RS
+                </div>
+
+                <div class="profile-info">
+                    <strong>Ravi Kumar</strong>
+                    <small>Farmer ID: CB10245</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         PAGE: DASHBOARD
+    ========================= -->
+
+    <section class="page active" id="dashboard">
+
+        <div class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    <i class="fa-solid fa-sun"></i>
+                    GOOD MORNING
+                </span>
+
+                <h2>Welcome back, Ravi!</h2>
+
+                <p>
+                    Here's everything you need for today's procurement.
+                </p>
+
+            </div>
+
+            <div class="welcome-illustration">
+                <i class="fa-solid fa-wheat-awn"></i>
+            </div>
+
+        </div>
+
+
+        <!-- QUICK STATS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+
+                <div>
+                    <span>YOUR TOKEN</span>
+                    <strong id="dashboardToken">A-047</strong>
+                    <small>12 people ahead</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div>
+                    <span>EST. WAITING TIME</span>
+                    <strong id="dashboardWait">38 min</strong>
+                    <small class="positive">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        12% less today
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+
+                <div>
+                    <span>PROCUREMENT STATUS</span>
+                    <strong>Assessment</strong>
+                    <small>In progress</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+
+                <div>
+                    <span>PAYMENT</span>
+                    <strong>Pending</strong>
+                    <small>Expected after approval</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <div class="dashboard-grid">
+
+            <!-- PROCUREMENT TRACKER -->
+
+            <div class="card tracker-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="section-label">LIVE UPDATE</span>
+                        <h3>Your Procurement Journey</h3>
+                    </div>
+
+                    <button class="text-button"
+                            onclick="showPage('tracking')">
+                        View Details
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="timeline">
+
+                    <div class="timeline-item completed">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <strong>Token Generated</strong>
+                            <span>Today, 8:42 AM</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-line"></div>
+
+
+                    <div class="timeline-item completed">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <strong>Farmer Arrived</strong>
+                            <span>Today, 9:16 AM</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-line active-line"></div>
+
+
+                    <div class="timeline-item current">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <strong>Quality Assessment</strong>
+
+                            <span>
+                                Currently being processed
+                            </span>
+
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-line"></div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <strong>Procurement Accepted</strong>
+                            <span>Waiting</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-line"></div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <strong>Payment Processed</strong>
+                            <span>Waiting</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI WAIT TIME CARD -->
+
+            <div class="card ai-card">
+
+                <div class="ai-top">
+
+                    <div class="ai-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+
+                    <span>AI QUEUE PREDICTION</span>
+
+                </div>
+
+                <h3>38 minutes</h3>
+
+                <p>
+                    Estimated waiting time based on current queue,
+                    processing speed and centre capacity.
+                </p>
+
+                <div class="prediction">
+
+                    <div class="prediction-item">
+                        <span>Current queue</span>
+                        <strong>12 farmers</strong>
+                    </div>
+
+                    <div class="prediction-item">
+                        <span>Active counters</span>
+                        <strong>4 / 5</strong>
+                    </div>
+
+                    <div class="prediction-item">
+                        <span>Confidence</span>
+                        <strong>92%</strong>
+                    </div>
+
+                </div>
+
+                <button class="outline-button"
+                        onclick="showToast('AI prediction refreshed successfully.')">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh Prediction
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEARBY CENTRES -->
+
+        <div class="card centres-card">
+
+            <div class="card-header">
+
+                <div>
+                    <span class="section-label">NEAR YOU</span>
+                    <h3>Procurement Centres</h3>
+                </div>
+
+                <button class="text-button"
+                        onclick="showPage('centres')">
+                    View All
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="centre-grid">
+
+                <div class="centre-card">
+
+                    <div class="centre-header">
+
+                        <div class="centre-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+
+                        <span class="status open">
+                            <span></span> Open
+                        </span>
+
+                    </div>
+
+                    <h4>Kanchipuram Procurement Centre</h4>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        3.2 km away
+                    </p>
+
+                    <div class="centre-info">
+
+                        <div>
+                            <span>Queue</span>
+                            <strong>12</strong>
+                        </div>
+
+                        <div>
+                            <span>Wait</span>
+                            <strong>38 min</strong>
+                        </div>
+
+                        <div>
+                            <span>Counters</span>
+                            <strong>4/5</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="centre-button"
+                            onclick="selectCentre('Kanchipuram Procurement Centre')">
+                        Select Centre
+                    </button>
+
+                </div>
+
+
+                <div class="centre-card">
+
+                    <div class="centre-header">
+
+                        <div class="centre-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+
+                        <span class="status busy">
+                            <span></span> Busy
+                        </span>
+
+                    </div>
+
+                    <h4>Walajabad Procurement Centre</h4>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        6.8 km away
+                    </p>
+
+                    <div class="centre-info">
+
+                        <div>
+                            <span>Queue</span>
+                            <strong>31</strong>
+                        </div>
+
+                        <div>
+                            <span>Wait</span>
+                            <strong>1h 24m</strong>
+                        </div>
+
+                        <div>
+                            <span>Counters</span>
+                            <strong>3/5</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="centre-button"
+                            onclick="selectCentre('Walajabad Procurement Centre')">
+                        Select Centre
+                    </button>
+
+                </div>
+
+
+                <div class="centre-card">
+
+                    <div class="centre-header">
+
+                        <div class="centre-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+
+                        <span class="status open">
+                            <span></span> Open
+                        </span>
+
+                    </div>
+
+                    <h4>Sriperumbudur Procurement Centre</h4>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        8.4 km away
+                    </p>
+
+                    <div class="centre-info">
+
+                        <div>
+                            <span>Queue</span>
+                            <strong>8</strong>
+                        </div>
+
+                        <div>
+                            <span>Wait</span>
+                            <strong>22 min</strong>
+                        </div>
+
+                        <div>
+                            <span>Counters</span>
+                            <strong>5/5</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="centre-button"
+                            onclick="selectCentre('Sriperumbudur Procurement Centre')">
+                        Select Centre
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE: CENTRES
+    ========================= -->
+
+    <section class="page" id="centres">
+
+        <div class="page-intro">
+
+            <div>
+                <span class="section-label">SMART SEARCH</span>
+                <h2>Find a Procurement Centre</h2>
+
+                <p>
+                    Compare nearby centres and choose the best time to visit.
+                </p>
+            </div>
+
+            <button class="primary-button"
+                    onclick="useLocation()">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                Use My Location
+            </button>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   id="centreSearch"
+                   placeholder="Search by centre or location..."
+                   oninput="searchCentres()">
+
+        </div>
+
+
+        <div class="filter-row">
+
+            <button class="filter active" onclick="filterCentres('all', this)">
+                All Centres
+            </button>
+
+            <button class="filter" onclick="filterCentres('open', this)">
+                Open Now
+            </button>
+
+            <button class="filter" onclick="filterCentres('low', this)">
+                Low Waiting Time
+            </button>
+
+        </div>
+
+
+        <div class="large-centre-grid" id="centreList">
+
+            <div class="large-centre-card"
+                 data-status="open"
+                 data-wait="38">
+
+                <div class="map-placeholder">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>3.2 km</span>
+                </div>
+
+                <div class="large-centre-content">
+
+                    <div class="centre-header">
+
+                        <div class="centre-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+
+                        <span class="status open">
+                            <span></span> Open
+                        </span>
+
+                    </div>
+
+                    <h3>Kanchipuram Procurement Centre</h3>
+
+                    <p>
+                        Procurement available for paddy, wheat,
+                        vegetables and other notified crops.
+                    </p>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-clock"></i>
+                            Hours
+                        </span>
+                        <strong>8:00 AM - 5:00 PM</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-users"></i>
+                            Current Queue
+                        </span>
+                        <strong>12 farmers</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            Estimated Wait
+                        </span>
+                        <strong>38 minutes</strong>
+                    </div>
+
+                    <button class="primary-button full"
+                            onclick="selectCentre('Kanchipuram Procurement Centre')">
+                        Get Digital Token
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="large-centre-card"
+                 data-status="busy"
+                 data-wait="84">
+
+                <div class="map-placeholder busy-map">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>6.8 km</span>
+                </div>
+
+                <div class="large-centre-content">
+
+                    <div class="centre-header">
+
+                        <div class="centre-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+
+                        <span class="status busy">
+                            <span></span> Busy
+                        </span>
+
+                    </div>
+
+                    <h3>Walajabad Procurement Centre</h3>
+
+                    <p>
+                        Currently experiencing higher-than-normal
+                        farmer arrivals.
+                    </p>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-clock"></i>
+                            Hours
+                        </span>
+                        <strong>8:00 AM - 5:00 PM</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-users"></i>
+                            Current Queue
+                        </span>
+                        <strong>31 farmers</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            Estimated Wait
+                        </span>
+                        <strong>1 hr 24 min</strong>
+                    </div>
+
+                    <button class="secondary-button full"
+                            onclick="showToast('This centre currently has a high queue. Consider another centre.')">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="large-centre-card"
+                 data-status="open"
+                 data-wait="22">
+
+                <div class="map-placeholder">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>8.4 km</span>
+                </div>
+
+                <div class="large-centre-content">
+
+                    <div class="centre-header">
+
+                        <div class="centre-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+
+                        <span class="status open">
+                            <span></span> Open
+                        </span>
+
+                    </div>
+
+                    <h3>Sriperumbudur Procurement Centre</h3>
+
+                    <p>
+                        Fast-moving centre with low current waiting time.
+                    </p>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-clock"></i>
+                            Hours
+                        </span>
+                        <strong>8:00 AM - 5:00 PM</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-users"></i>
+                            Current Queue
+                        </span>
+                        <strong>8 farmers</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            Estimated Wait
+                        </span>
+                        <strong>22 minutes</strong>
+                    </div>
+
+                    <button class="primary-button full"
+                            onclick="selectCentre('Sriperumbudur Procurement Centre')">
+                        Get Digital Token
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE: TOKEN
+    ========================= -->
+
+    <section class="page" id="token">
+
+        <div class="page-intro">
+
+            <div>
+                <span class="section-label">DIGITAL QUEUE</span>
+                <h2>Get Your Digital Token</h2>
+
+                <p>
+                    Reserve your place in the procurement queue before you travel.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="token-layout">
+
+            <div class="card token-form-card">
+
+                <h3>Token Details</h3>
+
+                <form id="tokenForm">
+
+                    <div class="form-group">
+
+                        <label>
+                            Procurement Centre
+                        </label>
+
+                        <select id="tokenCentre" required>
+
+                            <option value="">
+                                Select a centre
+                            </option>
+
+                            <option value="Kanchipuram Procurement Centre">
+                                Kanchipuram Procurement Centre
+                            </option>
+
+                            <option value="Walajabad Procurement Centre">
+                                Walajabad Procurement Centre
+                            </option>
+
+                            <option value="Sriperumbudur Procurement Centre">
+                                Sriperumbudur Procurement Centre
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>
+                                Crop
+                            </label>
+
+                            <select required>
+
+                                <option value="">
+                                    Select crop
+                                </option>
+
+                                <option>Paddy</option>
+                                <option>Wheat</option>
+                                <option>Onion</option>
+                                <option>Tomato</option>
+                                <option>Groundnut</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Quantity
+                            </label>
+
+                            <select required>
+
+                                <option value="">
+                                    Select quantity
+                                </option>
+
+                                <option>Below 100 kg</option>
+                                <option>100 - 500 kg</option>
+                                <option>500 kg - 1 tonne</option>
+                                <option>Above 1 tonne</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Preferred Date
+                        </label>
+
+                        <input type="date"
+                               id="tokenDate"
+                               required>
+
+                    </div>
+
+
+                    <div class="smart-tip">
+
+                        <div class="tip-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>Smart Recommendation</strong>
+
+                            <p>
+                                Based on current data, visiting between
+                                2:00 PM and 4:00 PM may reduce your waiting time.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="primary-button full large-button">
+
+                        <i class="fa-solid fa-ticket"></i>
+                        Generate Digital Token
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="token-preview">
+
+                <div class="token-ticket">
+
+                    <div class="ticket-top">
+
+                        <div>
+                            <span>CIVICBRIDGE</span>
+                            <small>DIGITAL PROCUREMENT TOKEN</small>
+                        </div>
+
+                        <i class="fa-solid fa-qrcode"></i>
+
+                    </div>
+
+
+                    <div class="ticket-number">
+
+                        <small>YOUR TOKEN</small>
+
+                        <strong id="ticketNumber">
+                            A-047
+                        </strong>
+
+                    </div>
+
+
+                    <div class="ticket-details">
+
+                        <div>
+                            <span>Centre</span>
+                            <strong id="ticketCentrePreview">
+                                Kanchipuram
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Date</span>
+                            <strong id="ticketDatePreview">
+                                Today
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Estimated Wait</span>
+                            <strong id="ticketWait">
+                                38 min
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="ticket-divider"></div>
+
+
+                    <div class="ticket-message">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <p>
+                            Please arrive 10 minutes before
+                            your estimated calling time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE: TRACKING
+    ========================= -->
+
+    <section class="page" id="tracking">
+
+        <div class="page-intro">
+
+            <div>
+                <span class="section-label">LIVE TRACKING</span>
+                <h2>Track Your Procurement</h2>
+
+                <p>
+                    Know exactly where your produce stands in the process.
+                </p>
+            </div>
+
+            <div class="tracking-token">
+                <span>Token</span>
+                <strong id="trackingToken">A-047</strong>
+            </div>
+
+        </div>
+
+
+        <div class="card tracking-card">
+
+            <div class="tracking-header">
+
+                <div>
+
+                    <span class="section-label">
+                        CURRENT STATUS
+                    </span>
+
+                    <h3>
+                        Quality Assessment
+                    </h3>
+
+                    <p>
+                        Your produce is currently being assessed.
+                    </p>
+
+                </div>
+
+                <div class="status-large">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    In Progress
+                </div>
+
+            </div>
+
+
+            <div class="tracking-progress">
+
+                <div class="track-step completed">
+
+                    <div class="track-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <span>Token Generated</span>
+
+                </div>
+
+
+                <div class="track-line completed"></div>
+
+
+                <div class="track-step completed">
+
+                    <div class="track-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <span>Arrival</span>
+
+                </div>
+
+
+                <div class="track-line active"></div>
+
+
+                <div class="track-step active">
+
+                    <div class="track-circle">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+
+                    <span>Assessment</span>
+
+                </div>
+
+
+                <div class="track-line"></div>
+
+
+                <div class="track-step">
+
+                    <div class="track-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <span>Accepted</span>
+
+                </div>
+
+
+                <div class="track-line"></div>
+
+
+                <div class="track-step">
+
+                    <div class="track-circle">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+
+                    <span>Payment</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="tracking-details">
+
+                <div class="detail-box">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    <div>
+                        <span>Assessment</span>
+                        <strong>In progress</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <i class="fa-solid fa-weight-scale"></i>
+
+                    <div>
+                        <span>Recorded Quantity</span>
+                        <strong>486 kg</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    <div>
+                        <span>Payment Status</span>
+                        <strong>Pending</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button class="secondary-button"
+                    onclick="simulateProgress()">
+
+                <i class="fa-solid fa-forward"></i>
+                Simulate Next Update
+
+            </button>
+
+        </div>
+
+
+        <div class="card update-card">
+
+            <div class="card-header">
+
+                <div>
+                    <span class="section-label">ACTIVITY</span>
+                    <h3>Recent Updates</h3>
+                </div>
+
+            </div>
+
+
+            <div class="activity-list">
+
+                <div class="activity">
+
+                    <div class="activity-icon green">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div>
+                        <strong>Farmer arrival confirmed</strong>
+                        <p>Your token A-047 was checked in.</p>
+                    </div>
+
+                    <span>9:16 AM</span>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon blue">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+
+                    <div>
+                        <strong>Token generated</strong>
+                        <p>Your place in the queue has been reserved.</p>
+                    </div>
+
+                    <span>8:42 AM</span>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon orange">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <div>
+                        <strong>Schedule reminder</strong>
+                        <p>Procurement centre opens at 8:00 AM.</p>
+                    </div>
+
+                    <span>Yesterday</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE: NOTIFICATIONS
+    ========================= -->
+
+    <section class="page" id="notifications">
+
+        <div class="page-intro">
+
+            <div>
+                <span class="section-label">STAY INFORMED</span>
+                <h2>Notifications</h2>
+
+                <p>
+                    Important updates about your procurement journey.
+                </p>
+            </div>
+
+            <button class="secondary-button"
+                    onclick="markNotificationsRead()">
+                <i class="fa-solid fa-check-double"></i>
+                Mark All Read
+            </button>
+
+        </div>
+
+
+        <div class="notification-list">
+
+            <div class="notification unread">
+
+                <div class="notification-icon green">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>Your token is approaching</strong>
+
+                    <p>
+                        Token A-047 has 12 farmers ahead.
+                        Estimated wait is 38 minutes.
+                    </p>
+
+                    <span>10 minutes ago</span>
+
+                </div>
+
+                <div class="unread-dot"></div>
+
+            </div>
+
+
+            <div class="notification unread">
+
+                <div class="notification-icon blue">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>Procurement schedule confirmed</strong>
+
+                    <p>
+                        Kanchipuram Centre is operating normally today.
+                    </p>
+
+                    <span>1 hour ago</span>
+
+                </div>
+
+                <div class="unread-dot"></div>
+
+            </div>
+
+
+            <div class="notification unread">
+
+                <div class="notification-icon orange">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>Assessment started</strong>
+
+                    <p>
+                        Your produce is now undergoing quality assessment.
+                    </p>
+
+                    <span>25 minutes ago</span>
+
+                </div>
+
+                <div class="unread-dot"></div>
+
+            </div>
+
+
+            <div class="notification">
+
+                <div class="notification-icon purple">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>Digital receipt available</strong>
+
+                    <p>
+                        Your previous procurement receipt is available.
+                    </p>
+
+                    <span>Yesterday</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE: ADMIN
+    ========================= -->
+
+    <section class="page" id="admin">
+
+        <div class="page-intro">
+
+            <div>
+                <span class="section-label">AUTHORITY VIEW</span>
+                <h2>Procurement Centre Dashboard</h2>
+
+                <p>
+                    Monitor centre capacity, queues and procurement activity.
+                </p>
+            </div>
+
+            <span class="live-status">
+                <span></span>
+                LIVE DATA
+            </span>
+
+        </div>
+
+
+        <div class="admin-stats">
+
+            <div class="admin-stat">
+
+                <span>Total Farmers Today</span>
+
+                <strong>1,284</strong>
+
+                <small class="positive">
+                    +8.4% from yesterday
+                </small>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <span>Active Tokens</span>
+
+                <strong>47</strong>
+
+                <small>
+                    Across 3 centres
+                </small>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <span>Average Waiting Time</span>
+
+                <strong>31 min</strong>
+
+                <small class="positive">
+                    ↓ 12% today
+                </small>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <span>Pending Assessments</span>
+
+                <strong>18</strong>
+
+                <small>
+                    Currently processing
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-grid">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="section-label">CENTRE STATUS</span>
+                        <h3>Live Centre Monitoring</h3>
+                    </div>
+
+                    <button class="icon-button"
+                            onclick="showToast('Centre data refreshed.')">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="centre-status-list">
+
+                    <div class="centre-status-row">
+
+                        <div class="status-centre-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div class="status-centre-name">
+
+                            <strong>Kanchipuram Centre</strong>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                12 in queue
+                            </span>
+
+                        </div>
+
+                        <div class="capacity">
+                            <span>80%</span>
+                            <div>
+                                <i style="width:80%"></i>
+                            </div>
+                        </div>
+
+                        <span class="status open">
+                            <span></span>
+                            Normal
+                        </span>
+
+                    </div>
+
+
+                    <div class="centre-status-row">
+
+                        <div class="status-centre-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div class="status-centre-name">
+
+                            <strong>Walajabad Centre</strong>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                31 in queue
+                            </span>
+
+                        </div>
+
+                        <div class="capacity">
+                            <span>94%</span>
+                            <div>
+                                <i style="width:94%"></i>
+                            </div>
+                        </div>
+
+                        <span class="status busy">
+                            <span></span>
+                            High
+                        </span>
+
+                    </div>
+
+
+                    <div class="centre-status-row">
+
+                        <div class="status-centre-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div class="status-centre-name">
+
+                            <strong>Sriperumbudur Centre</strong>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                8 in queue
+                            </span>
+
+                        </div>
+
+                        <div class="capacity">
+                            <span>55%</span>
+                            <div>
+                                <i style="width:55%"></i>
+                            </div>
+                        </div>
+
+                        <span class="status open">
+                            <span></span>
+                            Normal
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card insight-card">
+
+                <div class="ai-top">
+
+                    <div class="ai-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <span>AI INSIGHT</span>
+
+                </div>
+
+
+                <h3>Queue Pressure Detected</h3>
+
+                <p>
+                    Walajabad Centre may exceed normal capacity
+                    between <strong>11:00 AM - 1:00 PM</strong>.
+                </p>
+
+
+                <div class="recommendation">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                    <div>
+
+                        <strong>Recommended Action</strong>
+
+                        <p>
+                            Redirect new token requests to
+                            Sriperumbudur Centre.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button class="primary-button full"
+                        onclick="showToast('Recommendation applied to demo dashboard.')">
+                    Apply Recommendation
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <span class="section-label">DAILY OVERVIEW</span>
+                    <h3>Procurement Activity</h3>
+                </div>
+
+            </div>
+
+
+            <div class="chart">
+
+                <div class="chart-y">
+                    <span>400</span>
+                    <span>300</span>
+                    <span>200</span>
+                    <span>100</span>
+                    <span>0</span>
+                </div>
+
+                <div class="chart-area">
+
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+
+                    <div class="bars">
+
+                        <div class="bar-wrap">
+                            <div class="bar" style="height:45%"></div>
+                            <span>Mon</span>
+                        </div>
+
+                        <div class="bar-wrap">
+                            <div class="bar" style="height:60%"></div>
+                            <span>Tue</span>
+                        </div>
+
+                        <div class="bar-wrap">
+                            <div class="bar" style="height:52%"></div>
+                            <span>Wed</span>
+                        </div>
+
+                        <div class="bar-wrap">
+                            <div class="bar" style="height:76%"></div>
+                            <span>Thu</span>
+                        </div>
+
+                        <div class="bar-wrap">
+                            <div class="bar" style="height:68%"></div>
+                            <span>Fri</span>
+                        </div>
+
+                        <div class="bar-wrap">
+                            <div class="bar" style="height:88%"></div>
+                            <span>Sat</span>
+                        </div>
+
+                        <div class="bar-wrap">
+                            <div class="bar" style="height:42%"></div>
+                            <span>Sun</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================
+     TOAST
+========================= -->
+
+<div class="toast" id="toast">
+
+    <div class="toast-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+
+    <div>
+        <strong id="toastTitle">Success</strong>
+        <p id="toastMessage">Action completed.</p>
+    </div>
+
+    <button onclick="hideToast()">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+</div>
+
+
+<!-- =========================
+     VOICE MODAL
+========================= -->
+
+<div class="modal-overlay" id="voiceModal">
+
+    <div class="voice-modal">
+
+        <button class="modal-close"
+                onclick="closeVoiceModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="voice-animation">
+
+            <div class="voice-circle">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+
+        </div>
+
+        <span class="section-label">VOICE ASSISTANT</span>
+
+        <h2>How can I help you?</h2>
+
+        <p>
+            Choose what you'd like to know.
+        </p>
+
+
+        <div class="voice-options">
+
+            <button onclick="voiceResponse('schedule')">
+                <i class="fa-solid fa-calendar"></i>
+                Today's Schedule
+            </button>
+
+            <button onclick="voiceResponse('token')">
+                <i class="fa-solid fa-ticket"></i>
+                Check My Token
+            </button>
+
+            <button onclick="voiceResponse('centre')">
+                <i class="fa-solid fa-location-dot"></i>
+                Find a Centre
+            </button>
+
+            <button onclick="voiceResponse('payment')">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                Check Payment
+            </button>
+
+        </div>
+
+
+        <p class="voice-status" id="voiceStatus">
+            Voice assistant ready
+        </p>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
